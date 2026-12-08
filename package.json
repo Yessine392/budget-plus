@@ -1,0 +1,32 @@
+{
+  "name": "budget-plus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Budget + : savoir en un coup d'œil combien il reste pour finir le mois. Une application libre de Code Commun.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/service-worker.mjs",
+    "start": "npx serve out",
+    "lint": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
+    "dexie": "^4.4.7",
+    "lucide-react": "^1.89.0",
+    "motion": "^15.0.1",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "fake-indexeddb": "^6.2.9",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

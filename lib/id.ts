@@ -1,0 +1,5 @@
+/** Identifiant aléatoire. Les identifiants ne contiennent jamais de donnée personnelle. */
+export function nouvelId(): string {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
+  return Math.random().toString(36).slice(2) + Date.now().toString(36);
+}

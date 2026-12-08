@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/*
+  Budget + : thème
+  - Sombre profond par défaut, clair si l'appareil est en clair (ou si on le choisit).
+  - Dégradé « aurore » : bleu nuit → turquoise → vert, la signature de Code Commun.
+  - Couleurs d'état : vert (dans le budget), ambre (attention), rouge doux (dépassement),
+    toujours accompagnées d'un texte ou d'une icône.
+*/
+
+@custom-variant dark (&:where([data-theme=sombre], [data-theme=sombre] *));
+
+:root {
+  --fond: #04070d;
+  --fond-2: #0a1120;
+  --surface: rgb(255 255 255 / 0.045);
+  --surface-forte: rgb(255 255 255 / 0.08);
+  --bord: rgb(255 255 255 / 0.09);
+  --texte: #f1f5f9;
+  --doux: #a3b1c4;
+  --ok: #3ddc97;
+  --attention: #f5b544;
+  --depasse: #ff8a80;
+  --nuit: #16206b;
+  --turquoise: #14b8c4;
+  --vert: #3ddc97;
+  --aurore: linear-gradient(135deg, #2d3fb0 0%, #14b8c4 52%, #3ddc97 100%);
+  --ombre: 0 20px 50px -20px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+:root[data-theme="clair"] {
+  --fond: #eef2f7;
+  --fond-2: #ffffff;
+  --surface: rgb(255 255 255 / 0.72);
+  --surface-forte: rgb(255 255 255 / 0.95);
+  --bord: rgb(15 23 42 / 0.09);
+  --texte: #0b1220;
+  --doux: #4a5668;
+  --ok: #0b7d50;
+  --attention: #9a5b00;
+  --depasse: #c2362f;
+  --ombre: 0 18px 40px -22px rgb(15 23 42 / 0.35);
+  color-scheme: light;
+}
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-fond: var(--fond);
+  --color-fond-2: var(--fond-2);
+  --color-surface: var(--surface);
+  --color-surface-forte: var(--surface-forte);
+  --color-bord: var(--bord);
+  --color-texte: var(--texte);
+  --color-doux: var(--doux);
+  --color-ok: var(--ok);
+  --color-attention: var(--attention);
+  --color-depasse: var(--depasse);
+  --color-turquoise: var(--turquoise);
+  --radius-carte: 24px;
+}
+
+html {
+  overflow-x: clip;
+  background: var(--fond);
+  color: var(--texte);
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+}
+body {
+  min-height: 100dvh;
+  overflow-x: clip;
+  font-feature-settings: "cv11", "ss01";
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgb(45 63 176 / 0.28), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgb(20 184 196 / 0.16), transparent 60%),
+    var(--fond);
+  background-attachment: fixed;
+}
+:root[data-theme="clair"] body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgb(45 63 176 / 0.12), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgb(20 184 196 / 0.12), transparent 60%),
+    var(--fond);
+}
+
+/* Chiffres tabulaires : les montants ne « dansent » pas quand ils changent. */
+@layer components { .chiffres { font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "cv11"; letter-spacing: -0.02em; } }
+
+/* Classes maison dans la couche « components » : les utilitaires Tailwind peuvent les ajuster. */
+@layer components {
+.verre {
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: var(--ombre);
+}
+.aurore { background: var(--aurore); }
+.texte-aurore { background: var(--aurore); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+:focus-visible { outline: 3px solid var(--turquoise); outline-offset: 2px; border-radius: 12px; }
+
+/* Zone de sécurité des téléphones à encoche */
+.pb-sur { padding-bottom: calc(env(safe-area-inset-bottom) + 6rem); }
+.bas-sur { bottom: calc(env(safe-area-inset-bottom) + 0.75rem); }
+
+/* Champs de formulaire cohérents */
+.champ {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 16px;
+  padding: 0 14px;
+  background: var(--surface-forte);
+  border: 1px solid var(--bord);
+  color: var(--texte);
+  font-size: 1rem;
+}
+.champ:focus { outline: 2px solid var(--turquoise); outline-offset: 1px; }
+select.champ { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--doux) 50%), linear-gradient(135deg, var(--doux) 50%, transparent 50%); background-position: calc(100% - 18px) 21px, calc(100% - 13px) 21px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 32px; }
+
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 20px; border-radius: 999px; font-weight: 600;
+  transition: transform 0.15s, opacity 0.15s, background-color 0.15s;
+}
+.bouton:active { transform: scale(0.97); }
+.bouton:disabled { opacity: 0.5; }
+.bouton-principal { background: var(--aurore); color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / 0.25); }
+.bouton-second { background: var(--surface-forte); border: 1px solid var(--bord); }
+.bouton-danger { background: color-mix(in srgb, var(--depasse) 16%, transparent); color: var(--depasse); }
+
+.sr-only-focusable:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
