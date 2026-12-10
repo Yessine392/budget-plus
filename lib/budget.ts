@@ -77,6 +77,21 @@ export function resteAVivre(d: Pick<Donnees, "comptes" | "operations" | "recurre
   return { periode, revenus, depense, aVenir, chargesFixes, reste, parJour, utilise, prochaines };
 }
 
+/**
+ * Prévision de fin de période : si les dépenses du quotidien (hors charges fixes) continuent
+ * au même rythme que depuis la paie, combien restera-t-il la veille de la prochaine paie ?
+ * Rien avant 5 jours écoulés : trop tôt pour parler de rythme.
+ */
+export function prevision(r: ResteAVivre): { fin: number; rythme: number } | null {
+  const ecoules = r.periode.joursTotal - r.periode.joursRestants + 1; // aujourd'hui compris
+  const joursApres = r.periode.joursRestants - 1; // jours après aujourd'hui
+  const fixesPassees = r.chargesFixes - r.aVenir;
+  const quotidien = r.depense - fixesPassees;
+  if (ecoules < 5 || joursApres < 1 || quotidien <= 0) return null;
+  const rythme = Math.round(quotidien / ecoules);
+  return { fin: r.reste - rythme * joursApres, rythme };
+}
+
 export type Humeur = "bien" | "attention" | "depasse" | "vide";
 
 /**

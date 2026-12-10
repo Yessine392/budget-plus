@@ -103,14 +103,14 @@ function NouvelObjectif({ ouverte, onFermer }: { ouverte: boolean; onFermer: () 
   }
   return (
     <Feuille ouverte={ouverte} onFermer={onFermer} titre="Nouvel objectif">
-      <form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); creer(); }}>
+      <form className="grid grid-cols-1 gap-4" onSubmit={(e) => { e.preventDefault(); creer(); }}>
         <div className="flex flex-wrap gap-2">
           {IDEES.map((i) => <button type="button" key={i.nom} onClick={() => { setNom(i.nom); setIcone(i.icone); }} className="flex items-center gap-1.5 rounded-full bg-surface-forte px-3 py-2 text-sm"><Icone nom={i.icone} className="size-4" />{i.nom}</button>)}
         </div>
-        <label className="grid gap-1 text-sm"><span className="text-doux">Nom</span><input className="champ" value={nom} onChange={(e) => setNom(e.target.value)} required /></label>
+        <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Nom</span><input className="champ" value={nom} onChange={(e) => setNom(e.target.value)} required /></label>
         <div className="grid grid-cols-2 gap-3">
-          <label className="grid gap-1 text-sm"><span className="text-doux">Montant visé (€)</span><input className="champ chiffres" inputMode="decimal" value={cible} onChange={(e) => setCible(e.target.value)} required /></label>
-          <label className="grid gap-1 text-sm"><span className="text-doux">Pour le (facultatif)</span><input type="date" className="champ" value={date} min={aujourdhui()} onChange={(e) => setDate(e.target.value)} /></label>
+          <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Montant visé (€)</span><input className="champ chiffres" inputMode="decimal" value={cible} onChange={(e) => setCible(e.target.value)} required /></label>
+          <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Pour le (facultatif)</span><input type="date" className="champ" value={date} min={aujourdhui()} onChange={(e) => setDate(e.target.value)} /></label>
         </div>
         <button className="bouton bouton-principal">Créer l&apos;objectif</button>
       </form>
@@ -133,13 +133,13 @@ function Versement({ e, onFermer }: { e: EtatObjectif | null; onFermer: () => vo
   return (
     <Feuille ouverte={!!e} onFermer={onFermer} titre={e ? e.objectif.nom : ""}>
       {e && (
-        <form className="grid gap-4" onSubmit={(x) => { x.preventDefault(); valider(); }}>
+        <form className="grid grid-cols-1 gap-4" onSubmit={(x) => { x.preventDefault(); valider(); }}>
           <div className="grid grid-cols-2 gap-1 rounded-full bg-surface-forte p-1">
             <button type="button" onClick={() => setSens(1)} aria-pressed={sens === 1} className={`min-h-10 rounded-full font-semibold ${sens === 1 ? "bg-fond-2 shadow" : "text-doux"}`}>Mettre de côté</button>
             <button type="button" onClick={() => setSens(-1)} aria-pressed={sens === -1} className={`min-h-10 rounded-full font-semibold ${sens === -1 ? "bg-fond-2 shadow" : "text-doux"}`}>Reprendre</button>
           </div>
-          <label className="grid gap-1 text-sm"><span className="text-doux">Montant (€)</span><input className="champ chiffres !text-2xl font-bold" inputMode="decimal" value={montant} onChange={(x) => setMontant(x.target.value)} autoFocus required /></label>
-          <label className="grid gap-1 text-sm"><span className="text-doux">{sens === 1 ? "Depuis le compte" : "Vers le compte"}</span>
+          <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Montant (€)</span><input className="champ chiffres !text-2xl font-bold" inputMode="decimal" value={montant} onChange={(x) => setMontant(x.target.value)} autoFocus required /></label>
+          <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">{sens === 1 ? "Depuis le compte" : "Vers le compte"}</span>
             <select className="champ" value={compteId} onChange={(x) => setCompteId(x.target.value)}>{donnees.comptes.filter((c) => !c.archive).map((c) => <option key={c.id} value={c.id}>{c.nom}</option>)}</select>
           </label>
           <button className="bouton bouton-principal">Valider</button>

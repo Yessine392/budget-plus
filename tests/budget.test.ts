@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { enveloppes, estimationDemarrage, etatObjectif, message, periodeDePaie, resteAVivre, solde } from "@/lib/budget";
+import { enveloppes, estimationDemarrage, etatObjectif, message, periodeDePaie, prevision, resteAVivre, solde } from "@/lib/budget";
 import { courant, donnees, livret, op, rec } from "./aides";
 
 describe("période de paie", () => {
@@ -91,5 +91,24 @@ describe("soldes et démarrage", () => {
   });
   it("estime le reste à vivre au démarrage", () => {
     expect(estimationDemarrage(185000, [-62000, 6400, 2000], 30)).toEqual({ charges: 70400, reste: 114600, parJour: 3820 });
+  });
+});
+
+describe("prévision de fin de période", () => {
+  const salaire = op("2026-11-28", 185000, "Salaire", { source: "recurrence" });
+  const loyer = op("2026-12-05", -62000, "Loyer", { source: "recurrence" });
+  const courses = op("2026-12-06", -9000, "Courses");
+
+  it("prolonge le rythme des dépenses du quotidien, sans les charges fixes", () => {
+    const r = resteAVivre(donnees({ operations: [salaire, loyer, courses] }), "2026-12-08");
+    // 11 jours écoulés (aujourd'hui compris), 90 € de quotidien, 19 jours encore après aujourd'hui
+    const p = prevision(r)!;
+    expect(p.rythme).toBe(Math.round(9000 / 11));
+    expect(p.fin).toBe(r.reste - p.rythme * 19);
+  });
+
+  it("se tait les premiers jours, ou sans dépense du quotidien", () => {
+    expect(prevision(resteAVivre(donnees({ operations: [salaire, courses] }), "2026-11-30"))).toBeNull();
+    expect(prevision(resteAVivre(donnees({ operations: [salaire, loyer] }), "2026-12-08"))).toBeNull();
   });
 });

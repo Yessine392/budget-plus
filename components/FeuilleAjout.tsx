@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { Calendar, Delete, NotebookPen, Trash2, Wallet } from "lucide-react";
-import { useUi, fermerAjout } from "@/lib/ui";
+import { useUi, fermerAjout, annoncer } from "@/lib/ui";
 import { compteParDefaut, enregistrerOperation, nouvelleOperation, supprimerOperation, toutesRegles, useBudget } from "@/lib/store";
 import { categoriesHabituelles, trouverRegle } from "@/lib/regles";
 import { ajouterJours, aujourdhui, texteRelatif } from "@/lib/dates";
@@ -109,9 +109,13 @@ export function FeuilleAjout() {
     const montant = sens === "depense" ? -centimes : centimes;
     const nomCat = donnees.categories.find((c) => c.id === categorieId)?.nom ?? "";
     if (edition) {
+      const avant = edition;
       await enregistrerOperation({ ...edition, montant, categorieId, date, note: note || undefined, libelle: libelle || edition.libelle || nomCat, compteId }, edition);
+      annoncer("Modification enregistrée", () => enregistrerOperation(avant));
     } else {
-      await enregistrerOperation(nouvelleOperation({ montant, categorieId, date, note: note || undefined, libelle: libelle || note || nomCat, compteId }));
+      const o = nouvelleOperation({ montant, categorieId, date, note: note || undefined, libelle: libelle || note || nomCat, compteId });
+      await enregistrerOperation(o);
+      annoncer(`${sens === "depense" ? "Dépense" : "Revenu"} de ${euros(centimes)} ajouté${sens === "depense" ? "e" : ""}`, () => supprimerOperation(o.id));
     }
     if ("vibrate" in navigator) navigator.vibrate?.(12);
     fermerAjout();
@@ -181,23 +185,23 @@ export function FeuilleAjout() {
         </div>
         <AnimatePresence initial={false}>
           {details && (
-            <m.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="grid gap-3 overflow-hidden">
+            <m.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="grid grid-cols-1 gap-3 overflow-hidden">
               {edition && (
-                <label className="grid gap-1 text-sm"><span className="text-doux">Libellé</span>
+                <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Libellé</span>
                   <input className="champ" value={libelle} onChange={(e) => setLibelle(e.target.value)} />
                 </label>
               )}
               <div className="grid grid-cols-2 gap-3">
-                <label className="grid gap-1 text-sm"><span className="text-doux">Date</span>
+                <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Date</span>
                   <input type="date" className="champ" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} />
                 </label>
-                <label className="grid gap-1 text-sm"><span className="text-doux">Compte</span>
+                <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Compte</span>
                   <select className="champ" value={compteId} onChange={(e) => setCompteId(e.target.value)}>
                     {comptes.map((c) => <option key={c.id} value={c.id}>{c.nom}</option>)}
                   </select>
                 </label>
               </div>
-              <label className="grid gap-1 text-sm"><span className="text-doux">Note (facultative)</span>
+              <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Note (facultative)</span>
                 <input className="champ" value={note} onChange={(e) => setNote(e.target.value)} placeholder="ex. boulangerie, cadeau pour Léa…" maxLength={140} />
               </label>
             </m.div>
@@ -219,7 +223,7 @@ export function FeuilleAjout() {
 
         <div className="flex gap-2">
           {edition && (
-            <button onClick={async () => { await supprimerOperation(edition.id); fermerAjout(); }} className="bouton bouton-danger" aria-label="Supprimer l'opération">
+            <button onClick={async () => { const o = edition; await supprimerOperation(o.id); fermerAjout(); annoncer("Opération supprimée", () => enregistrerOperation(o)); }} className="bouton bouton-danger" aria-label="Supprimer l'opération">
               <Trash2 className="size-5" aria-hidden />
             </button>
           )}

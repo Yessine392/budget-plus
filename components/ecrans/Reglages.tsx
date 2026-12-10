@@ -30,12 +30,12 @@ export function Reglages() {
         <Carte aria-labelledby="t-budget">
           <TitreSection id="t-budget">Mon budget</TitreSection>
           <div className="grid grid-cols-2 gap-3">
-            <label className="grid gap-1 text-sm"><span className="text-doux">Jour de paie</span>
+            <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Jour de paie</span>
               <select className="champ" value={r.jourDePaie} onChange={(e) => majReglages({ jourDePaie: Number(e.target.value) })}>
                 {Array.from({ length: 31 }, (_, i) => <option key={i} value={i + 1}>le {i + 1}{i === 0 ? "er" : ""}</option>)}
               </select>
             </label>
-            <label className="grid gap-1 text-sm"><span className="text-doux">Revenu mensuel (€)</span>
+            <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Revenu mensuel (€)</span>
               <input className="champ chiffres" inputMode="decimal" value={revenu} onChange={(e) => setRevenu(e.target.value)} onBlur={() => { const v = lireMontant(revenu); if (v !== null) majReglages({ revenuMensuel: v }); }} />
             </label>
           </div>
@@ -137,9 +137,9 @@ function FormCode({ onValider }: { onValider: (code: string) => Promise<void> })
   const [occupe, setOccupe] = useState(false);
   const valide = /^\d{4,8}$/.test(code) && code === confirmation;
   return (
-    <form className="grid gap-4" onSubmit={async (e) => { e.preventDefault(); if (!valide) return; setOccupe(true); await onValider(code); setOccupe(false); }}>
-      <label className="grid gap-1 text-sm"><span className="text-doux">Code (4 à 8 chiffres)</span><input className="champ chiffres text-center !text-2xl tracking-[0.5em]" type="password" inputMode="numeric" autoComplete="new-password" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 8))} autoFocus /></label>
-      <label className="grid gap-1 text-sm"><span className="text-doux">Confirme le code</span><input className="champ chiffres text-center !text-2xl tracking-[0.5em]" type="password" inputMode="numeric" autoComplete="new-password" value={confirmation} onChange={(e) => setConfirmation(e.target.value.replace(/\D/g, "").slice(0, 8))} /></label>
+    <form className="grid grid-cols-1 gap-4" onSubmit={async (e) => { e.preventDefault(); if (!valide) return; setOccupe(true); await onValider(code); setOccupe(false); }}>
+      <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Code (4 à 8 chiffres)</span><input className="champ chiffres text-center !text-2xl tracking-[0.5em]" type="password" inputMode="numeric" autoComplete="new-password" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 8))} autoFocus /></label>
+      <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Confirme le code</span><input className="champ chiffres text-center !text-2xl tracking-[0.5em]" type="password" inputMode="numeric" autoComplete="new-password" value={confirmation} onChange={(e) => setConfirmation(e.target.value.replace(/\D/g, "").slice(0, 8))} /></label>
       {confirmation.length >= 4 && code !== confirmation && <p className="text-sm text-depasse">Les deux codes ne sont pas identiques.</p>}
       <p className="text-sm text-doux">Si tu oublies ce code, les données de cet appareil ne pourront pas être récupérées. Pense à exporter une sauvegarde.</p>
       <button disabled={!valide || occupe} className="bouton bouton-principal">{occupe ? "Chiffrement…" : "Valider"}</button>
@@ -162,9 +162,9 @@ function FormExport({ onFini }: { onFini: () => void }) {
     onFini();
   }
   return (
-    <form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); if (mdp.length >= 8) exporter(); }}>
+    <form className="grid grid-cols-1 gap-4" onSubmit={(e) => { e.preventDefault(); if (mdp.length >= 8) exporter(); }}>
       <p className="text-doux">Le fichier sera chiffré avec ce mot de passe. Choisis-en un long et facile à retenir, par exemple quatre mots.</p>
-      <label className="grid gap-1 text-sm"><span className="text-doux">Mot de passe de la sauvegarde (8 caractères minimum)</span><input className="champ" type="password" autoComplete="new-password" value={mdp} onChange={(e) => setMdp(e.target.value)} autoFocus minLength={8} /></label>
+      <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Mot de passe de la sauvegarde (8 caractères minimum)</span><input className="champ" type="password" autoComplete="new-password" value={mdp} onChange={(e) => setMdp(e.target.value)} autoFocus minLength={8} /></label>
       <button disabled={mdp.length < 8 || occupe} className="bouton bouton-principal">{occupe ? "Chiffrement…" : "Télécharger la sauvegarde"}</button>
     </form>
   );
@@ -185,11 +185,11 @@ function FormImport({ onFini }: { onFini: (n: number) => void }) {
     setOccupe(false);
   }
   return (
-    <form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); importer(); }}>
+    <form className="grid grid-cols-1 gap-4" onSubmit={(e) => { e.preventDefault(); importer(); }}>
       <button type="button" onClick={() => ref.current?.click()} className="bouton bouton-second">{fichier ? fichier.name : "Choisir le fichier .budgetplus"}</button>
       <input ref={ref} type="file" accept=".budgetplus,application/json" className="sr-only" onChange={(e) => setFichier(e.target.files?.[0] ?? null)} aria-label="Fichier de sauvegarde" />
-      <label className="grid gap-1 text-sm"><span className="text-doux">Mot de passe de la sauvegarde</span><input className="champ" type="password" autoComplete="current-password" value={mdp} onChange={(e) => setMdp(e.target.value)} /></label>
-      <fieldset className="grid gap-2"><legend className="mb-1 text-sm text-doux">Que faire des données actuelles ?</legend>
+      <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Mot de passe de la sauvegarde</span><input className="champ" type="password" autoComplete="current-password" value={mdp} onChange={(e) => setMdp(e.target.value)} /></label>
+      <fieldset className="grid grid-cols-1 gap-2"><legend className="mb-1 text-sm text-doux">Que faire des données actuelles ?</legend>
         <label className="flex gap-3 rounded-2xl bg-surface-forte p-3"><input type="radio" name="mode" checked={mode === "fusionner"} onChange={() => setMode("fusionner")} className="accent-[var(--turquoise)]" /><span><strong>Fusionner</strong><span className="block text-sm text-doux">Ajoute les données du fichier aux tiennes, sans doublon. Idéal pour un budget partagé.</span></span></label>
         <label className="flex gap-3 rounded-2xl bg-surface-forte p-3"><input type="radio" name="mode" checked={mode === "remplacer"} onChange={() => setMode("remplacer")} className="accent-[var(--turquoise)]" /><span><strong>Tout remplacer</strong><span className="block text-sm text-doux">Pour restaurer une sauvegarde sur un nouveau téléphone.</span></span></label>
       </fieldset>

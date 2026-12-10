@@ -41,7 +41,7 @@ export function Stats() {
           {parts.length ? (
             <div className="grid items-center gap-5 sm:grid-cols-[220px_1fr] lg:grid-cols-1 xl:grid-cols-[220px_1fr]">
               <Anneau parts={parts} total={total} />
-              <ul className="grid gap-2" aria-label="Répartition des dépenses">
+              <ul className="grid grid-cols-1 gap-2" aria-label="Répartition des dépenses">
                 {parts.slice(0, 8).map((p) => (
                   <li key={p.categorie.id} className="flex items-center gap-3">
                     <PastilleIcone nom={p.categorie.icone} couleur={p.categorie.couleur} taille="sm" />

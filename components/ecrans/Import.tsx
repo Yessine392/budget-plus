@@ -81,8 +81,8 @@ export function Import() {
       )}
 
       {etape.nom === "apercu" && (
-        <div className="grid gap-4">
-          <Carte className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
+        <div className="grid grid-cols-1 gap-4">
+          <Carte className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
             <div>
               <p className="font-semibold">{etape.fichier} · {etape.resultat.format.toUpperCase()}</p>
               <p className="text-doux">
@@ -91,7 +91,7 @@ export function Import() {
                 {etape.resultat.ignorees > 0 && <>, {etape.resultat.ignorees} lignes sans montant ou date ignorées</>}.
               </p>
             </div>
-            <label className="grid gap-1 text-sm"><span className="text-doux">Importer dans le compte</span>
+            <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Importer dans le compte</span>
               <select className="champ" value={compteId} onChange={(e) => setCompteId(e.target.value)}>{donnees.comptes.filter((c) => !c.archive).map((c) => <option key={c.id} value={c.id}>{c.nom}</option>)}</select>
             </label>
           </Carte>

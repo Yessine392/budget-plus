@@ -45,7 +45,7 @@ export function Abonnements() {
           {oublies.length > 0 && (
             <Carte aria-labelledby="t-oub">
               <TitreSection id="t-oub"><span className="flex items-center gap-2"><Search className="size-5 text-attention" aria-hidden />Abonnements peut-être oubliés</span></TitreSection>
-              <ul className="grid gap-3">
+              <ul className="grid grid-cols-1 gap-3">
                 {oublies.map((s) => (
                   <li key={s.motif} className="rounded-2xl bg-surface-forte p-3">
                     <p><strong>{s.motif}</strong> · <Montant centimes={-s.montant} /> chaque mois, depuis {s.mois} mois</p>
@@ -133,7 +133,7 @@ function Formulaire({ r, existe, onFermer }: { r: Recurrence; existe: boolean; o
     onFermer();
   }
   return (
-    <form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); enregistrer(); }}>
+    <form className="grid grid-cols-1 gap-4" onSubmit={(e) => { e.preventDefault(); enregistrer(); }}>
       <div className="grid grid-cols-3 gap-1 rounded-full bg-surface-forte p-1" role="radiogroup" aria-label="Type">
         {(["abonnement", "charge", "revenu"] as const).map((g) => (
           <button type="button" key={g} role="radio" aria-checked={genre === g} onClick={() => { setGenre(g); if (g === "revenu" && sens !== "revenu") setCategorieId("salaire"); }} className={`min-h-10 rounded-full text-sm font-semibold ${genre === g ? "bg-fond-2 shadow" : "text-doux"}`}>
@@ -141,20 +141,20 @@ function Formulaire({ r, existe, onFermer }: { r: Recurrence; existe: boolean; o
           </button>
         ))}
       </div>
-      <label className="grid gap-1 text-sm"><span className="text-doux">Nom</span><input className="champ" value={libelle} onChange={(e) => setLibelle(e.target.value)} required placeholder="ex. Netflix, Loyer…" /></label>
+      <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Nom</span><input className="champ" value={libelle} onChange={(e) => setLibelle(e.target.value)} required placeholder="ex. Netflix, Loyer…" /></label>
       <div className="grid grid-cols-2 gap-3">
-        <label className="grid gap-1 text-sm"><span className="text-doux">Montant (€)</span><input className="champ chiffres" inputMode="decimal" value={montant} onChange={(e) => setMontant(e.target.value)} required /></label>
-        <label className="grid gap-1 text-sm"><span className="text-doux">Fréquence</span>
+        <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Montant (€)</span><input className="champ chiffres" inputMode="decimal" value={montant} onChange={(e) => setMontant(e.target.value)} required /></label>
+        <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Fréquence</span>
           <select className="champ" value={frequence} onChange={(e) => setFrequence(e.target.value as Frequence)}>{Object.entries(FREQ).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
         </label>
-        <label className="grid gap-1 text-sm"><span className="text-doux">Prochaine échéance</span><input type="date" className="champ" value={prochaine} onChange={(e) => e.target.value && setProchaine(e.target.value)} /></label>
-        <label className="grid gap-1 text-sm"><span className="text-doux">Rappel</span>
+        <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Prochaine échéance</span><input type="date" className="champ" value={prochaine} onChange={(e) => e.target.value && setProchaine(e.target.value)} /></label>
+        <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Rappel</span>
           <select className="champ" value={rappel} onChange={(e) => setRappel(Number(e.target.value))}><option value={0}>Aucun</option><option value={1}>la veille</option><option value={2}>2 jours avant</option><option value={3}>3 jours avant</option><option value={7}>1 semaine avant</option></select>
         </label>
-        <label className="grid gap-1 text-sm"><span className="text-doux">Catégorie</span>
+        <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Catégorie</span>
           <select className="champ" value={categorieId} onChange={(e) => setCategorieId(e.target.value)}>{donnees.categories.filter((c) => c.sens === sens && !c.archive).map((c) => <option key={c.id} value={c.id}>{c.nom}</option>)}</select>
         </label>
-        <label className="grid gap-1 text-sm"><span className="text-doux">Compte</span>
+        <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Compte</span>
           <select className="champ" value={compteId} onChange={(e) => setCompteId(e.target.value)}>{donnees.comptes.filter((c) => !c.archive).map((c) => <option key={c.id} value={c.id}>{c.nom}</option>)}</select>
         </label>
       </div>
