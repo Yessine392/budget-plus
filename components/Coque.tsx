@@ -4,11 +4,14 @@
  * applique le thème, place la navigation, la feuille d'ajout et le pied de page.
  */
 import { useEffect, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
 import { demarrer, useBudget, verrouiller } from "@/lib/store";
 import { BarreDuBas, BarreLaterale } from "./Navigation";
-import { FeuilleAjout } from "./FeuilleAjout";
-import { EcranVerrou } from "./EcranVerrou";
+// Chargés à la demande : ils ne pèsent pas sur la première ouverture
+const FeuilleAjout = dynamic(() => import("./FeuilleAjout").then((m) => m.FeuilleAjout), { ssr: false });
+const Annonce = dynamic(() => import("./Annonce").then((m) => m.Annonce), { ssr: false });
+const EcranVerrou = dynamic(() => import("./EcranVerrou").then((m) => m.EcranVerrou), { ssr: false });
 import { EtatVide } from "./ui";
 import { TriangleAlert } from "lucide-react";
 
@@ -87,6 +90,7 @@ export function Coque({ children }: { children: ReactNode }) {
       </div>
       <BarreDuBas />
       <FeuilleAjout />
+      <Annonce />
     </div>
   );
 }

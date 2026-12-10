@@ -36,7 +36,22 @@ const abonnes = new Set<() => void>();
 
 function publier(partiel: Partial<Etat>) {
   etat = { ...etat, ...partiel };
+  memoriserDemarrage();
   abonnes.forEach((f) => f());
+}
+
+/**
+ * Garde dans localStorage un simple drapeau « déjà démarré » (aucune donnée personnelle).
+ * Le script en tête de page s'en sert pour envoyer un premier visiteur directement
+ * sur le démarrage, sans attendre l'ouverture d'IndexedDB : la première ouverture est plus rapide.
+ */
+function memoriserDemarrage() {
+  try {
+    const fait = etat.statut === "verrouille" || (etat.statut === "pret" && etat.donnees.reglages.demarre);
+    if (etat.statut === "chargement" || etat.statut === "erreur") return;
+    if (fait) localStorage.setItem("bp-demarre", "1");
+    else localStorage.removeItem("bp-demarre");
+  } catch { /* stockage indisponible : on se passe du raccourci */ }
 }
 const abonner = (f: () => void) => { abonnes.add(f); return () => abonnes.delete(f); };
 const lire = () => etat;

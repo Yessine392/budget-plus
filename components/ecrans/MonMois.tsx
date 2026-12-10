@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { m } from "motion/react";
 import { Bell, CircleAlert, Eye, EyeOff, Lock, Settings, Smile, Sparkles, Upload, Plus, ArrowRight } from "lucide-react";
 import { majReglages, useBudget, verrouiller } from "@/lib/store";
-import { enveloppes, etatObjectif, message, resteAVivre, type Enveloppe } from "@/lib/budget";
+import { enveloppes, etatObjectif, message, prevision, resteAVivre, type Enveloppe } from "@/lib/budget";
 import { rappels } from "@/lib/recurrences";
 import { aujourdhui, texteJourCourt, texteJourMois, texteRelatif, texteMois, moisDe } from "@/lib/dates";
 import { ouvrirAjout } from "@/lib/ui";
@@ -34,6 +34,7 @@ export function MonMois() {
   const env = useMemo(() => enveloppes(donnees, r.periode), [donnees, r.periode]);
   const aucune = donnees.operations.length === 0 && donnees.recurrences.length === 0;
   const msg = message(r, aucune);
+  const prev = aucune ? null : prevision(r);
   const alertes = rappels(donnees.recurrences, jour);
   const dernieres = [...donnees.operations].sort((a, b) => b.date.localeCompare(a.date) || b.creeLe.localeCompare(a.creeLe)).slice(0, 6);
   const objectifs = donnees.objectifs.map((o) => etatObjectif(o, donnees.operations, jour)).filter((e) => !e.atteint).slice(0, 2);
@@ -86,13 +87,20 @@ export function MonMois() {
             </span>
             <div>
               <p>{msg.texte}</p>
+              {prev && (
+                <p className="mt-1.5 text-sm text-doux">
+                  {prev.fin >= 0
+                    ? <>À ce rythme (<Montant centimes={prev.rythme} rond /> par jour), il te resterait environ <strong className="font-semibold text-texte"><Montant centimes={prev.fin} rond /></strong> le {texteJourMois(r.periode.dernierJour)}.</>
+                    : <>À ce rythme (<Montant centimes={prev.rythme} rond /> par jour), il manquerait environ <strong className="font-semibold text-texte"><Montant centimes={-prev.fin} rond /></strong> avant la paie. Quelques jours plus calmes suffisent souvent à rattraper.</>}
+                </p>
+              )}
               {msg.humeur === "depasse" && <a href={LIEN_PCB} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block font-medium text-turquoise underline underline-offset-4">Trouver un point conseil budget près de chez toi</a>}
             </div>
           </m.div>
 
           {alertes.length > 0 && (
             <Carte className="!p-4">
-              <ul className="grid gap-2">
+              <ul className="grid grid-cols-1 gap-2">
                 {alertes.map(({ recurrence: a, dans }) => (
                   <li key={a.id} className="flex items-center gap-3">
                     <Bell className="size-5 text-attention" aria-hidden />
@@ -120,7 +128,7 @@ export function MonMois() {
           <Carte aria-labelledby="t-avenir">
             <TitreSection id="t-avenir" action={<Link href="/abonnements/" className="text-sm text-turquoise">Tout voir</Link>}>À venir</TitreSection>
             {r.prochaines.length ? (
-              <ul className="grid gap-1">
+              <ul className="grid grid-cols-1 gap-1">
                 {r.prochaines.slice(0, 5).map(({ recurrence: x, date }) => {
                   const c = donnees.categories.find((k) => k.id === x.categorieId);
                   return (
@@ -139,14 +147,14 @@ export function MonMois() {
           <Carte aria-labelledby="t-env">
             <TitreSection id="t-env" action={<Link href="/enveloppes/" className="text-sm text-turquoise">Gérer</Link>}>Enveloppes</TitreSection>
             {env.length ? (
-              <div className="grid gap-1">{env.slice(0, 5).map((e) => <CarteEnveloppe key={e.categorie.id} e={e} onOuvrir={() => setOuverte(e)} />)}</div>
+              <div className="grid grid-cols-1 gap-1">{env.slice(0, 5).map((e) => <CarteEnveloppe key={e.categorie.id} e={e} onOuvrir={() => setOuverte(e)} />)}</div>
             ) : <p className="text-doux">Donne un budget à tes catégories pour suivre tes enveloppes. <Link href="/enveloppes/" className="text-turquoise underline">Créer une enveloppe</Link></p>}
           </Carte>
 
           {objectifs.length > 0 && (
             <Carte aria-labelledby="t-obj">
               <TitreSection id="t-obj" action={<Link href="/objectifs/" className="text-sm text-turquoise">Tout voir</Link>}>Objectifs</TitreSection>
-              <div className="grid gap-3">
+              <div className="grid grid-cols-1 gap-3">
                 {objectifs.map((e) => (
                   <div key={e.objectif.id}>
                     <div className="mb-1.5 flex items-center gap-3">

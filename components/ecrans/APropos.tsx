@@ -16,7 +16,7 @@ export function APropos() {
         <h1 className="text-[34px] font-bold tracking-tight">À propos de <span className="texte-aurore">Budget +</span></h1>
         <p className="mt-2 text-lg text-doux">Une application libre de la communauté Code Commun.</p>
       </header>
-      <div className="grid gap-4">
+      <div className="grid grid-cols-1 gap-4">
         <Carte>
           <h2 className="mb-2 flex items-center gap-2 text-xl font-semibold"><HeartHandshake className="size-6 text-turquoise" aria-hidden />La mission</h2>
           <p>Budget + t&apos;aide à savoir, en un coup d&apos;œil, <strong>combien il te reste pour finir le mois</strong>, où part ton argent et comment mettre un peu de côté.</p>
@@ -25,7 +25,7 @@ export function APropos() {
         </Carte>
         <Carte>
           <h2 className="mb-2 flex items-center gap-2 text-xl font-semibold"><ShieldCheck className="size-6 text-ok" aria-hidden />Ta vie privée, simplement</h2>
-          <ul className="grid gap-2">
+          <ul className="grid grid-cols-1 gap-2">
             <li><strong>Tout reste sur ton téléphone.</strong> Tes montants, libellés et catégories sont enregistrés dans le navigateur de ton appareil. Aucun serveur ne les reçoit, jamais.</li>
             <li><strong>Pas de compte, pas de cookie, pas de mesure d&apos;audience.</strong> On ne sait pas qui tu es, ni même combien de personnes utilisent l&apos;appli.</li>
             <li><strong>Pas de connexion à ta banque.</strong> Tu saisis tes dépenses ou tu importes le fichier téléchargé depuis ta banque. Le fichier est lu sur ton appareil.</li>

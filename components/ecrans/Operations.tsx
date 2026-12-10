@@ -2,12 +2,14 @@
 /** Toutes les opérations, groupées par jour, avec recherche et filtres. */
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Plus, Search, Upload, SearchX } from "lucide-react";
+import { Download, Plus, Search, Upload, SearchX } from "lucide-react";
 import { useBudget } from "@/lib/store";
 import { normaliser } from "@/lib/regles";
 import { texteComplet } from "@/lib/dates";
 import { somme } from "@/lib/argent";
-import { ouvrirAjout } from "@/lib/ui";
+import { annoncer, ouvrirAjout } from "@/lib/ui";
+import { operationsEnCsv } from "@/lib/export-csv";
+import { aujourdhui } from "@/lib/dates";
 import { Carte, EtatVide, TitrePage } from "../ui";
 import { LigneOperation } from "../ListeOperations";
 import { Montant } from "../Montant";
@@ -32,9 +34,24 @@ export function Operations() {
     return [...g.entries()];
   }, [filtrees, limite]);
 
+  /** Télécharge les opérations affichées (filtres compris) en CSV. Tout se passe sur l'appareil. */
+  function exporter() {
+    const url = URL.createObjectURL(new Blob([operationsEnCsv(filtrees, donnees)], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = `budget-plus-operations-${aujourdhui()}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    annoncer(`${filtrees.length} opération${filtrees.length > 1 ? "s" : ""} exportée${filtrees.length > 1 ? "s" : ""} en CSV`);
+  }
+
   return (
     <div>
-      <TitrePage titre="Opérations" sousTitre={`${filtrees.length} opération${filtrees.length > 1 ? "s" : ""}`} action={<Link href="/import/" className="bouton bouton-second !min-h-10 text-sm"><Upload className="size-4" aria-hidden /> Importer</Link>} />
+      <TitrePage titre="Opérations" sousTitre={`${filtrees.length} opération${filtrees.length > 1 ? "s" : ""}`} action={
+        <div className="flex gap-2">
+          {filtrees.length > 0 && <button onClick={exporter} className="bouton bouton-second !min-h-10 !px-3.5 text-sm" title="Exporter les opérations affichées en CSV"><Download className="size-4" aria-hidden /> <span className="max-sm:sr-only">Exporter</span><span className="sr-only"> en CSV</span></button>}
+          <Link href="/import/" className="bouton bouton-second !min-h-10 text-sm"><Upload className="size-4" aria-hidden /> Importer</Link>
+        </div>
+      } />
       <div className="mb-4 grid gap-2 sm:grid-cols-[1fr_auto_auto]">
         <label className="relative">
           <span className="sr-only">Rechercher</span>
@@ -58,7 +75,7 @@ export function Operations() {
       ) : filtrees.length === 0 ? (
         <Carte><EtatVide icone={<SearchX className="size-8" />} titre="Rien trouvé" texte="Aucune opération ne correspond à cette recherche." action={<button onClick={() => { setQ(""); setCat(""); setCompte(""); }} className="bouton bouton-second">Effacer les filtres</button>} /></Carte>
       ) : (
-        <div className="grid gap-4">
+        <div className="grid grid-cols-1 gap-4">
           {parJour.map(([jour, ops]) => (
             <Carte key={jour} className="!p-3" as="section" aria-labelledby={`j-${jour}`}>
               <div className="flex items-center justify-between px-2 pb-1 text-sm">

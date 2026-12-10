@@ -57,7 +57,7 @@ export function BarreDuBas() {
         </button>
       </nav>
       <Feuille ouverte={plus} onFermer={() => setPlus(false)} titre="Plus">
-        <ul className="grid gap-1.5">
+        <ul className="grid grid-cols-1 gap-1.5">
           {AUTRES.map(({ href, label, Icone, texte }) => (
             <li key={href}>
               <Link href={href} onClick={() => setPlus(false)} className="flex items-center gap-3 rounded-2xl p-3 hover:bg-surface-forte">

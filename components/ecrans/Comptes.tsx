@@ -72,12 +72,12 @@ function FormCompte({ c, onFermer }: { c: Compte; onFermer: () => void }) {
     onFermer();
   }
   return (
-    <form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); ok(); }}>
-      <label className="grid gap-1 text-sm"><span className="text-doux">Nom</span><input className="champ" value={nom} onChange={(e) => setNom(e.target.value)} required placeholder="ex. Compte joint" /></label>
-      <label className="grid gap-1 text-sm"><span className="text-doux">Type</span>
+    <form className="grid grid-cols-1 gap-4" onSubmit={(e) => { e.preventDefault(); ok(); }}>
+      <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Nom</span><input className="champ" value={nom} onChange={(e) => setNom(e.target.value)} required placeholder="ex. Compte joint" /></label>
+      <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Type</span>
         <select className="champ" value={type} onChange={(e) => { const t = e.target.value as TypeCompte; setType(t); setBudget(t !== "epargne"); }}>{Object.entries(TYPES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
       </label>
-      <label className="grid gap-1 text-sm"><span className="text-doux">Solde de départ (€)</span><input className="champ chiffres" inputMode="decimal" value={soldeInit} onChange={(e) => setSoldeInit(e.target.value)} placeholder="0" /></label>
+      <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Solde de départ (€)</span><input className="champ chiffres" inputMode="decimal" value={soldeInit} onChange={(e) => setSoldeInit(e.target.value)} placeholder="0" /></label>
       <Interrupteur actif={budget} onChange={setBudget} label="Compter dans le reste à vivre" description="Les dépenses de ce compte réduisent ce qu'il te reste pour le mois." />
       <Interrupteur actif={archive} onChange={setArchive} label="Archiver" description="Le compte et ses opérations restent, mais il n'est plus proposé." />
       <button className="bouton bouton-principal">Enregistrer</button>

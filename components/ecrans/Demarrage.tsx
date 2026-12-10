@@ -64,7 +64,7 @@ export function Demarrage() {
 
   const pages = [
     // 0 — bienvenue
-    <div key="0" className="grid gap-6 text-center">
+    <div key="0" className="grid grid-cols-1 gap-6 text-center">
       <img src="/icons/icone.svg" alt="" className="mx-auto size-20 rounded-[24px] shadow-xl shadow-cyan-500/20" />
       <div>
         <h1 className="text-4xl font-bold tracking-tight">Bienvenue dans <span className="texte-aurore">Budget +</span></h1>
@@ -80,20 +80,20 @@ export function Demarrage() {
     </div>,
 
     // 1 — revenu et paie
-    <form key="1" className="grid gap-5" onSubmit={(e) => { e.preventDefault(); setEtape(2); }}>
+    <form key="1" className="grid grid-cols-1 gap-5" onSubmit={(e) => { e.preventDefault(); setEtape(2); }}>
       <div>
         <p className="text-sm font-medium text-turquoise">Étape 1 sur 3</p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight">Ce qui rentre chaque mois</h1>
         <p className="mt-2 text-doux">Salaire, allocations, pension… une estimation suffit, tu pourras ajuster ensuite.</p>
       </div>
-      <label className="grid gap-2"><span className="font-medium">Revenu mensuel net</span>
+      <label className="grid grid-cols-1 gap-2"><span className="font-medium">Revenu mensuel net</span>
         <div className="relative">
           <input className="champ chiffres !min-h-16 pr-10 !text-3xl font-bold" inputMode="decimal" autoFocus value={revenu} onChange={(e) => setRevenu(e.target.value)} placeholder="1 850" aria-describedby="aide-revenu" />
           <span className="absolute right-4 top-1/2 -translate-y-1/2 text-2xl text-doux" aria-hidden>€</span>
         </div>
         <span id="aide-revenu" className="text-sm text-doux">Si tes revenus varient, mets le montant le plus courant.</span>
       </label>
-      <label className="grid gap-2"><span className="font-medium">Jour de paie</span>
+      <label className="grid grid-cols-1 gap-2"><span className="font-medium">Jour de paie</span>
         <select className="champ" value={paie} onChange={(e) => setPaie(e.target.value)}>
           {Array.from({ length: 31 }, (_, i) => <option key={i} value={i + 1}>le {i + 1}{i === 0 ? "er" : ""} du mois</option>)}
         </select>
@@ -105,13 +105,13 @@ export function Demarrage() {
     </form>,
 
     // 2 — charges fixes
-    <form key="2" className="grid gap-5" onSubmit={(e) => { e.preventDefault(); setEtape(3); }}>
+    <form key="2" className="grid grid-cols-1 gap-5" onSubmit={(e) => { e.preventDefault(); setEtape(3); }}>
       <div>
         <p className="text-sm font-medium text-turquoise">Étape 2 sur 3</p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight">Tes charges fixes</h1>
         <p className="mt-2 text-doux">Ce qui part chaque mois. Laisse vide ce qui ne te concerne pas.</p>
       </div>
-      <ul className="grid gap-2.5">
+      <ul className="grid grid-cols-1 gap-2.5">
         {charges.map((c, i) => (
           <li key={i} className="verre grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-2xl p-3">
             <PastilleIcone nom={c.icone} couleur={c.couleur} />
@@ -137,7 +137,7 @@ export function Demarrage() {
     </form>,
 
     // 3 — résultat
-    <div key="3" className="grid gap-6 text-center">
+    <div key="3" className="grid grid-cols-1 gap-6 text-center">
       <p className="text-sm font-medium text-turquoise">Étape 3 sur 3</p>
       <div className="verre rounded-carte p-6">
         <p className="text-doux">Chaque mois, après tes charges fixes, il te reste</p>

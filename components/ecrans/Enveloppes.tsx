@@ -36,11 +36,11 @@ export function Enveloppes() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Carte aria-labelledby="t-avec">
           <TitreSection id="t-avec">Avec une enveloppe</TitreSection>
-          {avecBudget.length ? <div className="grid gap-1">{avecBudget.map((e) => <CarteEnveloppe key={e.categorie.id} e={e} onOuvrir={() => setOuverte(e)} />)}</div> : <p className="text-doux">Touche une catégorie pour lui donner un budget mensuel.</p>}
+          {avecBudget.length ? <div className="grid grid-cols-1 gap-1">{avecBudget.map((e) => <CarteEnveloppe key={e.categorie.id} e={e} onOuvrir={() => setOuverte(e)} />)}</div> : <p className="text-doux">Touche une catégorie pour lui donner un budget mensuel.</p>}
         </Carte>
         <Carte aria-labelledby="t-sans">
           <TitreSection id="t-sans">Sans enveloppe</TitreSection>
-          <div className="grid gap-1">{sans.map((e) => <CarteEnveloppe key={e.categorie.id} e={e} onOuvrir={() => setOuverte(e)} />)}</div>
+          <div className="grid grid-cols-1 gap-1">{sans.map((e) => <CarteEnveloppe key={e.categorie.id} e={e} onOuvrir={() => setOuverte(e)} />)}</div>
         </Carte>
       </div>
       <DetailCategorie e={ouverte} periode={periode} onFermer={() => setOuverte(null)} />
@@ -63,12 +63,12 @@ function NouvelleCategorie({ ouverte, onFermer }: { ouverte: boolean; onFermer: 
   }
   return (
     <Feuille ouverte={ouverte} onFermer={onFermer} titre="Nouvelle catégorie">
-      <form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); creer(); }}>
-        <label className="grid gap-1 text-sm"><span className="text-doux">Nom</span><input className="champ" value={nom} onChange={(e) => setNom(e.target.value)} required maxLength={40} /></label>
-        <label className="grid gap-1 text-sm"><span className="text-doux">Type</span>
+      <form className="grid grid-cols-1 gap-4" onSubmit={(e) => { e.preventDefault(); creer(); }}>
+        <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Nom</span><input className="champ" value={nom} onChange={(e) => setNom(e.target.value)} required maxLength={40} /></label>
+        <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Type</span>
           <select className="champ" value={sens} onChange={(e) => setSens(e.target.value as "depense" | "revenu")}><option value="depense">Dépense</option><option value="revenu">Revenu</option></select>
         </label>
-        {sens === "depense" && <label className="grid gap-1 text-sm"><span className="text-doux">Enveloppe mensuelle (facultative)</span><input className="champ" inputMode="decimal" value={budget} onChange={(e) => setBudget(e.target.value)} placeholder="ex. 50" /></label>}
+        {sens === "depense" && <label className="grid grid-cols-1 gap-1 text-sm"><span className="text-doux">Enveloppe mensuelle (facultative)</span><input className="champ" inputMode="decimal" value={budget} onChange={(e) => setBudget(e.target.value)} placeholder="ex. 50" /></label>}
         <fieldset><legend className="mb-2 text-sm text-doux">Icône</legend>
           <div className="grid grid-cols-7 gap-2">
             {ICONES_PROPOSEES.map((i) => <button type="button" key={i} onClick={() => setIcone(i)} aria-pressed={icone === i} aria-label={i} className={`grid aspect-square place-items-center rounded-xl ${icone === i ? "bg-surface-forte ring-2 ring-turquoise" : ""}`} style={{ color: couleur }}><Icone nom={i} /></button>)}
